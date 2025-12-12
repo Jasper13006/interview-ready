@@ -9,6 +9,16 @@
 // Output True (permutations: "taco cat", "atco cta", etc.)
 // ```
 
-export default function palindromePermutation (str: string): boolean {
 
+export default function palindromePermutation(str: string): boolean {
+    let clean = str.toLowerCase().replaceAll(" ", "");
+
+    let hash: Record<string, number> = {};
+
+    for (let i = 0; i < clean.length; i++) {
+        let char = clean[i];
+        hash[char] = (hash[char] || 0) + 1;
+    }
+
+    return Object.values(hash).filter(e => e % 2 === 1).length <= 1;
 }

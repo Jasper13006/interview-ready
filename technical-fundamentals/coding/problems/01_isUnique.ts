@@ -3,4 +3,14 @@
 // Implement an algorithm to determine if a string has all unique characters.
 // What if you cannot use additional data structures?
 
-export default function isUnique(str: string): boolean {}
+export default function isUnique(str: string): boolean {
+    const charSet = new Set<string>();
+
+    for (let i = 0; i < str.length; i++) {
+        if (charSet.has(str[i])) {
+            return false;
+        }
+        charSet.add(str[i]);
+    }
+    return true;
+}

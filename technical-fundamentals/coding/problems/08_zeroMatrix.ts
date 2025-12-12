@@ -4,6 +4,28 @@
 
 type Matrix = number[][]
 
-export default function zeroMatrix (matrix: Matrix) {
+export default function zeroMatrix(matrix: Matrix) {
+    let linesToReplace = [];
+    let columnToReplace = []
+    for (let line = 0; line < matrix.length; line++) {
+        for (let column = 0; column < matrix.length; column++) {
+            let value = matrix[line][column];
+            if (value === 0) {
+                linesToReplace.push(line);
+                columnToReplace.push(column);
+            }
+        }
+    }
+
+    for (let line = 0; line < matrix.length; line++) {
+        for (let column = 0; column < matrix.length; column++) {
+            if (columnToReplace.includes(column) || linesToReplace.includes(line)) {
+                matrix[line][column] = 0;
+            }
+        }
+    }
+
+
+
 
 }
