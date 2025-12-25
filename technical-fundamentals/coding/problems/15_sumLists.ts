@@ -19,4 +19,28 @@ export type Node<T> = {
 export default function sumLists(
   list1: Node<number> | undefined,
   list2: Node<number> | undefined,
-): Node<number> | undefined {}
+): Node<number> | undefined {
+
+  let list: LinkedList<number> = new LinkedList();
+
+  let carry = 0;
+
+  let p1 = list1;
+  let p2 = list2;
+  while (p1 || p2) {
+    let sum = (p1 ? p1.value : 0) + (p2 ? p2.value : 0) + carry;
+    carry = 0;
+    if (sum > 9) {
+      carry = 1
+      sum -= 10
+    }
+    list.push(sum);
+    p1 = p1?.next;
+    p2 = p2?.next;
+  }
+
+  if (carry) {
+    list.push(carry);
+  }
+  return list.head;
+}

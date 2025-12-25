@@ -12,4 +12,34 @@ export type Node<T> = {
 export default function kthToLast<T>(
   head: Node<T>,
   k: number,
-): Node<T> | undefined {}
+): Node<T> | undefined {
+
+  let list = new LinkedList(head);
+
+  if (k > list.length) return undefined;
+
+  let i = list.length - k;
+
+  let nodeToReturn = list.visit(i);
+
+
+  return nodeToReturn;
+}
+
+
+export function kthToLastSilver<T>(
+  head: Node<T>,
+  k: number,
+): Node<T> | undefined {
+
+  let list = new LinkedList(head);
+
+  if (k > list.length) return undefined;
+
+  let i = list.length - k;
+
+  let nodeToReturn = list.visit(i);
+
+
+  return nodeToReturn;
+}

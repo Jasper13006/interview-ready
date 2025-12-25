@@ -22,4 +22,13 @@ export type Node<T> = {
 export default function partition<T>(
   head: Node<T> | undefined,
   x: T,
-): Node<T> | undefined {}
+): Node<T> | undefined {
+
+  let list = new LinkedList(head);
+
+  let left = list.filter(((e, i) => e.value < x));
+  let right = list.filter((e, i) => e.value >= x);
+
+  let result = left.merge(right);
+  return result.head;
+}

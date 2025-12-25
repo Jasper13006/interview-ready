@@ -20,4 +20,15 @@ export type Node<T> = {
 export default function deleteMiddleNode<T>(
   head: Node<T>,
   position: number,
-): Node<T> | undefined {}
+): Node<T> | undefined {
+
+  let list = new LinkedList(head);
+
+  if (position >= list.length - 1 || position === 0) return head;
+
+  let result = list.filter((node, index) => {
+    return index !== position
+  })
+
+  return result.head;
+}

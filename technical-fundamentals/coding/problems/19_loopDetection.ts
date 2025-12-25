@@ -24,4 +24,19 @@ export type Node<T> = {
 
 export default function detectLoop<T>(
   head: Node<T> | undefined,
-): Node<T> | null {}
+): Node<T> | null {
+  if (!head) return null;
+
+  const set: Set<Node<T>> = new Set();
+  let current: Node<T> | undefined = head;
+
+  while (current) {
+    if (set.has(current)) {
+      return current;  // Encontramos el inicio del loop
+    }
+    set.add(current);
+    current = current.next;
+  }
+
+  return null;  // No hay loop
+}

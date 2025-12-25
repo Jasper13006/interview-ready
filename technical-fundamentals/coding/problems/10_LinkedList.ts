@@ -39,13 +39,126 @@ export class LinkedList<T> {
     this.length += 1;
   }
 
-  filter() { }
+  unshift(value: T) {
+    let newNode: Node<T> = {
+      next: undefined,
+      value: value,
+    }
+    if (this.head === undefined && this.tail === undefined) {
+      this.head = newNode;
+      this.tail = newNode;
+    } else {
+      newNode.next = this.head;
+      this.head = newNode;
+    }
+    this.length += 1;
+  }
 
-  visit() { }
+  filter(callback: (node: Node<T>, index: number) => boolean): LinkedList<T> {
+    let p = this.head;
+    let newLinkedList: LinkedList<T> = new LinkedList();
+    let index = 0;
+
+    while (p) {
+      if (callback(p, index)) {
+        newLinkedList.push(p.value);
+      }
+      p = p.next;
+      index++;
+    }
+
+    return newLinkedList;
+  }
+
+
+  visit(index: number): Node<T> | undefined {
+
+    let currentNode = this.head
+    let p2 = 0
+    while (p2 < index) {
+      if (!currentNode) break;
+      currentNode = currentNode.next
+      p2++;
+    }
+    return currentNode;
+
+  }
+
+  visitSilver(fn: (node: Node<T>, index: number) => boolean | void): LinkedList<T> {
+    let p = this.head;
+    let index = 0;
+    while (p) {
+      if (fn(p, index)) {
+        break;
+      }
+      p = p.next;
+      index++;
+    }
+    return this;
+  }
 
   remove() { }
 
-  merge() { }
+  pop(): Node<T> | undefined {
+    // Caso 1: Lista vacía
+    if (!this.head) {
+      return undefined;
+    }
+
+    // Caso 2: Un solo elemento
+    if (this.head === this.tail) {
+      const returnNode = this.head;
+      this.head = undefined;
+      this.tail = undefined;
+      this.length--;
+      return returnNode;
+    }
+
+    // Caso 3: Más de un elemento
+    let p: Node<T> | undefined = this.head;
+    while (p && p.next !== this.tail) {
+      p = p.next;
+    }
+
+    const returnNode = this.tail;
+    if (p) {
+      p.next = undefined;
+      this.tail = p;
+    }
+    this.length--;
+
+    return returnNode;
+  }
+  merge(list: LinkedList<T>) {
+    if (!this.tail) {
+      return list;
+    } else {
+      this.tail.next = list.head;
+      this.tail = list.tail;
+    }
+    return this;
+  }
+
+  reverse(): LinkedList<T> {
+    let prev: Node<T> | undefined = undefined;
+    let current = this.head;
+    let next: Node<T> | undefined;
+
+    // Invertir los punteros
+    while (current) {
+      next = current.next;
+      current.next = prev;
+      prev = current;
+      current = next;
+    }
+
+    // Intercambiar head y tail
+    const temp = this.head;
+    this.head = this.tail;
+    this.tail = temp;
+
+    return this;
+  }
 
   print() { }
 
